@@ -1,4 +1,4 @@
-# Task Management REST API
+# Task & Project Management REST API
  
 ![CI/CD](https://github.com/aditi-nayak-ai/Task-Project-Management-REST-API/actions/workflows/ci-cd.yml/badge.svg)
  
@@ -297,12 +297,14 @@ See `.github/workflows/ci-cd.yml`. `pyproject.toml` scopes ruff to real-bug chec
 1. Create a Render PostgreSQL database — copy its **internal** connection string
 2. Create a Render Web Service connected to this GitHub repository (or configured to deploy the image built by CI)
 3. Set environment variables in the Render dashboard (Environment tab) — see the list above; `DATABASE_URL` should use the `postgresql+psycopg2://` scheme
-4. Start command:
+4. Set `RUN_MIGRATIONS_ON_STARTUP=false` in Render because the start command below runs migrations explicitly.
+5. Use this start command (2 Gunicorn workers; 120-second worker timeout):
+```bash
+alembic upgrade head && gunicorn app.main:app --workers 2 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --timeout 120
 ```
-   gunicorn app.main:app --workers 4 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT
-```
-5. Create a Deploy Hook (Settings → Deploy Hook) and store its URL as the `RENDER_DEPLOY_HOOK_URL` GitHub Actions repo secret, so CI can trigger deploys automatically
-Migrations run automatically on startup via the app's `lifespan` (`RUN_MIGRATIONS_ON_STARTUP=true`). For a multi-replica deployment, set that to `false` and run `alembic upgrade head` as a separate release-phase step instead, so replicas don't race on DDL at boot.
+6. Create a Deploy Hook (Settings → Deploy Hook) and store its URL as the `RENDER_DEPLOY_HOOK_URL` GitHub Actions repo secret, so CI can trigger deploys automatically.
+
+For local development, `RUN_MIGRATIONS_ON_STARTUP=true` keeps automatic migrations enabled. In multi-replica deployments, run migrations once as a separate release step rather than having every replica execute DDL at boot.
  
 ---
  
