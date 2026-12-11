@@ -371,4 +371,40 @@ If you fork this repo, rotate `SECRET_KEY` and any demo credentials before deplo
 | Email verification | Registration does not send a verification email; any syntactically valid email is accepted |
 | Test coverage | Core auth/RBAC/security paths are covered; some routers (projects, users, audit) have lower line coverage — see `pytest --cov` output |
 | Multi-replica migrations | `RUN_MIGRATIONS_ON_STARTUP` is convenient for a single instance but should be disabled in favor of a release-phase migration step once this runs on more than one replica |
- 
+
+---
+
+## API Performance Benchmark
+
+A repeatable application-level benchmark was run against the deployed Render API on **11 December 2026** using a Python script from Windows PowerShell. The test exercised task creation, listing, retrieval, and updates, followed by concurrent task-list requests.
+
+### Sequential request results
+
+Each operation was executed 30 times.
+
+| Operation | Endpoint | Requests | Successful | Average | Median | P95 | Failure rate |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Create task | `POST /tasks/` | 30 | 30 | 307 ms | 283 ms | 470 ms | 0.00% |
+| List tasks | `GET /tasks/` | 30 | 30 | 274 ms | 266 ms | 309 ms | 0.00% |
+| Retrieve task | `GET /tasks/{task_id}` | 30 | 30 | 271 ms | 264 ms | 300 ms | 0.00% |
+| Update task | `PATCH /tasks/{task_id}` | 30 | 30 | 293 ms | 271 ms | 401 ms | 0.00% |
+
+### Concurrent read results
+
+The list endpoint was also tested with concurrent workers.
+
+| Endpoint | Workers | Requests | Successful | Average | Median | P95 | Failure rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `GET /tasks/?page=1&limit=10` | 2 | 10 | 10 | 1.190 s | 1.199 s | 1.616 s | 0.00% |
+| `GET /tasks/?page=1&limit=10` | 5 | 10 | 10 | 1.678 s | 1.663 s | 1.777 s | 0.00% |
+
+### Test summary
+
+- **140/140 successful measured requests** across the four sequential operations and two concurrent-read runs.
+- **0% observed request failure rate** during this benchmark.
+- **30/30 temporary benchmark tasks cleaned up** after the run.
+- Sequential average latency ranged from **271 ms to 307 ms** across the tested operations.
+
+> **Methodology and limitations:** These figures are observed client-side response times against the hosted service. They include network and hosting effects and are not isolated server execution times. The concurrent test covers 10 list requests at each worker setting; it is a small concurrency check, not a production-scale load or stress test. Throughput (requests/second), CPU/memory usage, and database query timings were not measured. Render free-tier cold starts can materially affect initial requests; benchmark endpoint averages above exclude the separate login/setup step.
+
+---
