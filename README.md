@@ -84,7 +84,7 @@ Client-side response times against the hosted Render API, measured on 11 Decembe
 
 **Summary:** 140/140 measured requests succeeded, with 0 failures. All 30 temporary tasks were cleaned up.
 
-![Benchmark summary](<img width="1920" height="1080" alt="sequential-benchmark-create-list-retrieve webp" src="https://github.com/user-attachments/assets/31d88a25-660d-40e5-b795-ce4450077b26" />)
+![Benchmark summary](<img width="1920" height="1080" alt="benchmark_concurrency png" src="https://github.com/user-attachments/assets/5587c024-f36d-45e3-a0ed-285d3ebad964" /)
 
 ### Sequential requests
 
