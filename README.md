@@ -65,7 +65,7 @@ flowchart LR
  
 Full request and response schemas are in the Swagger docs.
  
-![Swagger UI](screenshots/swagger-api-docs.png)
+Interactive docs: [Swagger UI](https://task-project-management-rest-api-1.onrender.com/docs)
  
 ## Performance Benchmark
  
