@@ -34,6 +34,26 @@ flowchart LR
     L --> DB
 ```
 
+## Dashboard
+
+The Streamlit dashboard adapts to the signed-in role: admins manage users, projects and tasks, while the `user` role sees only its assigned tasks.
+
+**Admin overview**
+
+![Admin dashboard](screenshots/dashboard-admin.png)
+
+**Task management with version-checked updates**
+
+![Task management](screenshots/dashboard-tasks.png)
+
+**User and role management (admin only)**
+
+![Users and roles](screenshots/dashboard-users-roles.png)
+
+**Restricted `user` view**
+
+![User role view](screenshots/dashboard-user-view.png)
+
 ## Tech Stack
 
 | Layer | Technology |
