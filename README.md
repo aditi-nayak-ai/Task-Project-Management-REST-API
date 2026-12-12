@@ -84,7 +84,7 @@ Client-side response times against the hosted Render API, measured on 11 Decembe
 
 **Summary:** 140/140 measured requests succeeded, with 0 failures. All 30 temporary tasks were cleaned up.
 
-![Benchmark summary](screenshots/concurrent-benchmark-summary-cleanup.webp)
+![Benchmark summary](<img width="1920" height="1080" alt="sequential-benchmark-create-list-retrieve webp" src="https://github.com/user-attachments/assets/31d88a25-660d-40e5-b795-ce4450077b26" />)
 
 ### Sequential requests
 
@@ -95,9 +95,9 @@ Client-side response times against the hosted Render API, measured on 11 Decembe
 | Retrieve | `GET /tasks/{task_id}` | 30/30 | 271 ms | 264 ms | 300 ms |
 | Update | `PATCH /tasks/{task_id}` | 30/30 | 293 ms | 271 ms | 401 ms |
 
-![Sequential benchmark: create, list, retrieve](screenshots/sequential-benchmark-create-list-retrieve.webp)
+![Sequential benchmark: create, list, retrieve](<img width="1920" height="1080" alt="sequential-benchmark-create-list-retrieve webp" src="https://github.com/user-attachments/assets/5fcbdbda-101a-4a40-a182-504a3a8b8f13" />)
 
-![Sequential benchmark: list, retrieve, update](screenshots/sequential-benchmark-list-retrieve-update.webp)
+![Sequential benchmark: list, retrieve, update](<img width="1920" height="1080" alt="sequential-benchmark-list-retrieve-update webp" src="https://github.com/user-attachments/assets/8cefb03d-05c4-4827-9609-810964e3ed78" />)
 
 ### Concurrent reads: `GET /tasks/?page=1&limit=10`
 
@@ -106,7 +106,7 @@ Client-side response times against the hosted Render API, measured on 11 Decembe
 | 2 | 10/10 | 0 | 1.190 s | 1.199 s | 1.616 s |
 | 5 | 10/10 | 0 | 1.678 s | 1.663 s | 1.777 s |
 
-![Concurrent benchmark](screenshots/concurrent-benchmark-results.webp)
+![Concurrent benchmark](<img width="1920" height="1080" alt="concurrent-benchmark-results webp" src="https://github.com/user-attachments/assets/bac53548-3a80-4dff-a447-9b39b0951274" />)
 
 > These figures include network and hosting effects. This is a small concurrency check, not a load test: P95 on 10 requests is only indicative, and throughput, CPU, memory and query timings were not measured. Login and setup are excluded.
 
