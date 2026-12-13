@@ -108,7 +108,7 @@ Client-side response times measured against the hosted Render API on 11 December
 
 **Summary:** 140/140 measured requests succeeded, with 0 failures. All 30 temporary tasks were cleaned up.
 
-![Concurrent benchmark results]\(<img width="1920" height="1080" alt="concurrent-benchmark-summary-cleanup webp" src="https://github.com/user-attachments/assets/98d870a9-4a1f-4fc7-a48f-90c39b63c364" />)
+Concurrent benchmark results  (<img width="1920" height="1080" alt="concurrent-benchmark-summary-cleanup webp" src="https://github.com/user-attachments/assets/98d870a9-4a1f-4fc7-a48f-90c39b63c364" />
 ### Sequential Request Results
 
 | Operation | Endpoint | Successful | Average | Median | P95 |
