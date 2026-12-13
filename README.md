@@ -108,7 +108,7 @@ Client-side response times measured against the hosted Render API on 11 December
 
 **Summary:** 140/140 measured requests succeeded, with 0 failures. All 30 temporary tasks were cleaned up.
 
-Concurrent benchmark results  <img width="1920" height="1080" alt="concurrent-benchmark-summary-cleanup webp" src="https://github.com/user-attachments/assets/98d870a9-4a1f-4fc7-a48f-90c39b63c364" />
+- **Concurrent benchmark results**  <img width="1920" height="1080" alt="concurrent-benchmark-summary-cleanup webp" src="https://github.com/user-attachments/assets/98d870a9-4a1f-4fc7-a48f-90c39b63c364" />
 ### Sequential Request Results
 
 | Operation | Endpoint | Successful | Average | Median | P95 |
@@ -118,8 +118,8 @@ Concurrent benchmark results  <img width="1920" height="1080" alt="concurrent-be
 | Retrieve | `GET /tasks/{task_id}` | 30/30 | 271 ms | 264 ms | 300 ms |
 | Update | `PATCH /tasks/{task_id}` | 30/30 | 293 ms | 271 ms | 401 ms |
 
-Sequential benchmark: create, list and retrieve  <img width="1920" height="1080" alt="sequential-benchmark-create-list-retrieve webp" src="https://github.com/user-attachments/assets/2e4eadf3-8aae-47ce-92b0-c1c124abb23f" />
-Sequential benchmark: list, retrieve and update <img width="1920" height="1080" alt="sequential-benchmark-list-retrieve-update webp" src="https://github.com/user-attachments/assets/52375798-7db1-4a90-ae2b-e1898ff3545c" />
+- **Sequential benchmark:** create, list and retrieve  <img width="1920" height="1080" alt="sequential-benchmark-create-list-retrieve webp" src="https://github.com/user-attachments/assets/2e4eadf3-8aae-47ce-92b0-c1c124abb23f" />
+- **Sequential benchmark:** list, retrieve and update <img width="1920" height="1080" alt="sequential-benchmark-list-retrieve-update webp" src="https://github.com/user-attachments/assets/52375798-7db1-4a90-ae2b-e1898ff3545c" />
 
 
 ### Concurrent Read Results
@@ -131,7 +131,7 @@ Endpoint: `GET /tasks/?page=1&limit=10`
 | 2 | 10/10 | 0 | 1.190 s | 1.199 s | 1.616 s |
 | 5 | 10/10 | 0 | 1.678 s | 1.663 s | 1.777 s |
 
-Concurrent benchmark results <img width="1920" height="1080" alt="concurrent-benchmark-results webp" src="https://github.com/user-attachments/assets/9fea8007-b58b-4bb6-b061-a51c4e633f66" />
+- **Concurrent benchmark results** <img width="1920" height="1080" alt="concurrent-benchmark-results webp" src="https://github.com/user-attachments/assets/9fea8007-b58b-4bb6-b061-a51c4e633f66" />
 
 
 > These figures include network and hosting effects. This is a small concurrency check, not a load test: P95 on 10 requests is only indicative, and throughput, CPU, memory and query timings were not measured. Login and setup are excluded.
