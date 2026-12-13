@@ -14,7 +14,7 @@ A production-style backend for managing projects and tasks, built with FastAPI a
 
 ## Highlights
 
-- **Project-scoped RBAC:** a manager can create or edit tasks only on projects they are assigned to.
+- **Project-scoped RBAC:** managers can create, update and delete tasks only within projects to which they are assigned.
 - **Safe concurrent edits:** a `version` field prevents silent overwrites.
 - **Revocable sessions:** refresh tokens are stored only as SHA-256 hashes.
 - **Auditability:** task, project and role changes are logged and queryable by admins.
@@ -23,15 +23,19 @@ A production-style backend for managing projects and tasks, built with FastAPI a
 ## Architecture
 
 ```mermaid
-flowchart LR
-    U[User] --> D[Streamlit Dashboard]
-    D --> A[FastAPI]
-    C[API Client] --> A
-    A --> S[JWT Auth + RBAC]
-    S --> R[Projects / Tasks / Users]
-    R --> DB[(PostgreSQL)]
-    R --> L[Audit Log]
-    L --> DB
+flowchart TD
+    A[Client / Browser] --> B[Streamlit Dashboard]
+    B --> C[FastAPI REST API]
+    A2[API Client] --> C
+    C --> D[JWT Authentication]
+    C --> E[Project-scoped RBAC]
+    C --> F[Business Logic]
+    F --> G[(PostgreSQL)]
+    F --> H[Audit Logging]
+    H --> G
+    I[Alembic Migrations] --> G
+    J[GitHub Actions: lint, test, build] --> K[Render Deploy Hook]
+    K --> L[Render Deployment]
 ```
 
 ## Dashboard
@@ -70,7 +74,7 @@ The Streamlit dashboard adapts to the signed-in role: admins manage users, proje
 | Role | Permissions |
 |---|---|
 | `user` | Read own profile and assigned tasks |
-| `manager` | Create, update and delete tasks on scoped projects |
+| `manager` | Create, update and delete tasks within assigned projects |
 | `admin` | Manage users, roles, projects, tasks, manager assignments and audit logs |
 
 ## API Overview
@@ -100,14 +104,13 @@ PATCH requests on projects and tasks require the current `version`.
 
 ## Performance Benchmark
 
-Client-side response times against the hosted Render API, measured on 11 December 2026 with a Python script.
+Client-side response times measured against the hosted Render API on 11 December 2026 using a Python benchmark script.
 
 **Summary:** 140/140 measured requests succeeded, with 0 failures. All 30 temporary tasks were cleaned up.
 
-Benchmark summary <img width="1920" height="1080" alt="concurrent-benchmark-results webp" src="https://github.com/user-attachments/assets/e6f51d4a-fb98-4297-aa1a-a0718abbc1a6" />
+![Concurrent benchmark summary](screenshots/concurrent-benchmark-summary-cleanup.webp)
 
-
-### Sequential requests
+### Sequential Request Results
 
 | Operation | Endpoint | Successful | Average | Median | P95 |
 |---|---|---|---|---|---|
@@ -116,30 +119,38 @@ Benchmark summary <img width="1920" height="1080" alt="concurrent-benchmark-resu
 | Retrieve | `GET /tasks/{task_id}` | 30/30 | 271 ms | 264 ms | 300 ms |
 | Update | `PATCH /tasks/{task_id}` | 30/30 | 293 ms | 271 ms | 401 ms |
 
-Sequential benchmark: create, list, retrieve <img width="1920" height="1080" alt="sequential-benchmark-create-list-retrieve webp" src="https://github.com/user-attachments/assets/8fa62d92-63d1-418a-942c-d80d83776a21" />
+![Sequential benchmark: create, list and retrieve](screenshots/sequential-benchmark-create-list-retrieve.webp)
 
+![Sequential benchmark: list, retrieve and update](screenshots/sequential-benchmark-list-retrieve-update.webp)
 
-Sequential benchmark: list, retrieve, update <img width="1920" height="1080" alt="sequential-benchmark-list-retrieve-update webp" src="https://github.com/user-attachments/assets/2ca67694-407d-4713-be42-2cca59a75174" />
+### Concurrent Read Results
 
-
-### Concurrent reads: `GET /tasks/?page=1&limit=10`
+Endpoint: `GET /tasks/?page=1&limit=10`
 
 | Workers | Successful | Failed | Average | Median | P95 |
 |---|---|---|---|---|---|
 | 2 | 10/10 | 0 | 1.190 s | 1.199 s | 1.616 s |
 | 5 | 10/10 | 0 | 1.678 s | 1.663 s | 1.777 s |
 
-Concurrent benchmark <img width="1920" height="1080" alt="concurrent-benchmark-results webp" src="https://github.com/user-attachments/assets/3cfd6ae4-ff4b-4e09-8728-dcd6ed9e5d9a" />
-
+![Concurrent benchmark results](screenshots/concurrent-benchmark-results.webp)
 
 > These figures include network and hosting effects. This is a small concurrency check, not a load test: P95 on 10 requests is only indicative, and throughput, CPU, memory and query timings were not measured. Login and setup are excluded.
 
 ## Quick Start
 
-```bash
+```powershell
 git clone https://github.com/aditi-nayak-ai/Task-Project-Management-REST-API.git
 cd Task-Project-Management-REST-API
-cp .env.example .env   # set a SECRET_KEY of 32+ characters
+
+Copy-Item .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Edit `.env` and set `SECRET_KEY` to the generated value (32+ characters). On macOS or Linux, use `cp .env.example .env` instead of `Copy-Item`.
+
+With Docker Desktop installed and running:
+
+```powershell
 docker compose up --build
 ```
 
