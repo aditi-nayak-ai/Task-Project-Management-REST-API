@@ -154,7 +154,11 @@ With Docker Desktop installed and running:
 docker compose up --build
 ```
 
-API docs: http://localhost:8000/docs · Dashboard: http://localhost:8501
+## Live Application
+
+- **Dashboard:** [https://task-project-management-rest-api.onrender.com](https://task-project-management-rest-api.onrender.com)
+- **API Base URL:** [https://task-project-management-rest-api-1.onrender.com](https://task-project-management-rest-api-1.onrender.com)
+- **Swagger API Documentation:** [https://task-project-management-rest-api-1.onrender.com/docs](https://task-project-management-rest-api-1.onrender.com/docs)
 
 Run tests:
 
