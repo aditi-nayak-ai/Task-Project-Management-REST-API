@@ -42,21 +42,29 @@ flowchart TD
 
 The Streamlit dashboard adapts to the signed-in role. Admins manage users, projects and tasks; managers manage tasks within their assigned projects; and users can view their assigned tasks.
 
-**Admin overview**
+**Admin Dashboard**
 
-<img width="1920" alt="Admin dashboard showing user, project and task statistics" src="<img width="1920" height="1080" alt="Screenshot (498)" src="https://github.com/user-attachments/assets/e2e37d0c-1f68-4f43-a4fe-026342baf2b3" />"/>
+*Overview of users, projects, tasks, and overall activity.*
 
-**Task management**
+<img width="1920" height="1080" alt="Screenshot (498)" src="https://github.com/user-attachments/assets/e8c20623-b757-446a-9521-2daa2847dd93" />
 
-<img width="1920" alt="Task table showing seven tasks, statuses, priorities and assignments" src="YOUR_EXISTING_IMAGE_URL" />
+**Task Management**
 
-**User and role management**
+*Manage tasks, priorities, statuses, and assignments.*
 
-<img width="1920" alt="Admin view showing the admin, manager and user roles" src="YOUR_EXISTING_IMAGE_URL" />
+<img width="1920" height="1080" alt="Screenshot (497)" src="https://github.com/user-attachments/assets/04f8c3a9-a83f-4289-8305-4ce5551f986b" />
 
-**Restricted user dashboard**
+**Users & Roles**
 
-<img width="1920" alt="Regular user dashboard showing only three assigned tasks" src="YOUR_EXISTING_IMAGE_URL" />
+*Role-based access management for Admin, Manager, and User.*
+
+<img width="1920" height="1080" alt="Screenshot (499)" src="https://github.com/user-attachments/assets/99f5f8f1-3ab2-4060-9f90-f83db2e89ebd" />
+
+**Restricted Viewer Dashboard**
+
+*Personalized dashboard displaying assigned tasks with restricted access.*
+
+<img width="1920" height="1080" alt="Screenshot (501)" src="https://github.com/user-attachments/assets/07b80b63-dee2-4bdd-b3a9-aa492fa22203" />
 
 ## Tech Stack
 
