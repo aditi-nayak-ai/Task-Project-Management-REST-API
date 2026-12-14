@@ -40,11 +40,11 @@ flowchart TD
 
 ## Dashboard
 
-The Streamlit dashboard adapts to the signed-in role: admins manage users, projects and tasks, while the `user` role sees only its assigned tasks.
+The Streamlit dashboard adapts to the signed-in role. Admins manage users, projects and tasks; managers manage tasks within their assigned projects; and users can view their assigned tasks.
 
 **Admin overview**
 
-<img width="1920" alt="Admin dashboard showing user, project and task statistics" src="YOUR_EXISTING_IMAGE_URL" />
+<img width="1920" alt="Admin dashboard showing user, project and task statistics" src="<img width="1920" height="1080" alt="Screenshot (498)" src="https://github.com/user-attachments/assets/e2e37d0c-1f68-4f43-a4fe-026342baf2b3" />"/>
 
 **Task management**
 
