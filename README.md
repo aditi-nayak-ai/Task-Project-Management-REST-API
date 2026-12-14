@@ -64,7 +64,7 @@ The Streamlit dashboard adapts to the signed-in role. Admins manage users, proje
 <img width="1920" height="1080" alt="Screenshot (499)" src="https://github.com/user-attachments/assets/99f5f8f1-3ab2-4060-9f90-f83db2e89ebd" />
 
 
-**Restricted Viewer Dashboard**
+**Restricted User Dashboard**
 
 *Personalized dashboard displaying assigned tasks with restricted access.*
 
