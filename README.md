@@ -166,16 +166,45 @@ With Docker Desktop installed and running:
 docker compose up --build
 ```
 
+The local services will be available at:
+
+- **Dashboard:** http://localhost:8501
+- **API:** http://localhost:8000
+- **Swagger UI:** http://localhost:8000/docs
+
+To stop the services:
+
+```bash
+docker compose down
+```
+
 ## Live Application
 
-- **Dashboard:** [https://task-project-management-rest-api.onrender.com](https://task-project-management-rest-api.onrender.com)
-- **API Base URL:** [https://task-project-management-rest-api-1.onrender.com](https://task-project-management-rest-api-1.onrender.com)
-- **Swagger API Documentation:** [https://task-project-management-rest-api-1.onrender.com/docs](https://task-project-management-rest-api-1.onrender.com/docs)
+- **Dashboard:** [Task Manager](https://task-project-management-rest-api.onrender.com)
+- **API Base URL:** [REST API](https://task-project-management-rest-api-1.onrender.com)
+- **Swagger API Documentation:** [Interactive API Docs](https://task-project-management-rest-api-1.onrender.com/docs)
 
-Run tests:
+## Testing
+
+The project uses Pytest for automated testing and Ruff for code quality checks.
+
+- Automated tests using Pytest
+- Code linting using Ruff
+- Test coverage reporting
+- PostgreSQL migration validation
+- Alembic schema consistency checks
+- Automated CI workflow for verification
+
+Run tests with coverage:
 
 ```bash
 pytest --cov=app --cov-report=term-missing
+```
+
+Run linting:
+
+```bash
+ruff check .
 ```
 
 ## Deployment
@@ -189,12 +218,14 @@ alembic upgrade head && gunicorn app.main:app --workers 2 --worker-class uvicorn
 ## Security
 
 - Secrets are kept in environment variables; `.env` is git-ignored.
-- Auth routes are rate limited.
-- Pre-commit hooks (ruff, gitleaks, detect-private-key) help catch secrets before commit.
+- Authentication routes are rate limited.
+- Pre-commit hooks (Ruff, Gitleaks and detect-private-key) help catch secrets before commits.
+- JWT authentication protects restricted API endpoints.
+- Role-Based Access Control enforces permissions based on user roles.
 
 ## Known Limitations
 
 - Access tokens stay valid until expiry after logout.
 - Registration does not verify email addresses.
 - In-memory rate limit counters are not shared between workers.
-- Some routers (projects, users, audit) have lower test coverage.
+- Some routers (projects, users and audit) have lower test coverage.
