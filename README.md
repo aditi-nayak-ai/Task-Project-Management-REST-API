@@ -44,19 +44,19 @@ The Streamlit dashboard adapts to the signed-in role: admins manage users, proje
 
 **Admin overview**
 
-**Admin dashboard** <img width="1920" height="1080" alt="Screenshot (498)" src="https://github.com/user-attachments/assets/797d7292-08d8-458f-a5b9-a5deb5814a61" />
+<img width="1920" alt="Admin dashboard showing user, project and task statistics" src="YOUR_EXISTING_IMAGE_URL" />
 
-**Task management with version-checked updates**
+**Task management**
 
-**Task management** <img width="1920" height="1080" alt="Screenshot (497)" src="https://github.com/user-attachments/assets/d5a6cebd-bb01-4783-86b7-b59af4772ef9" />
+<img width="1920" alt="Task table showing seven tasks, statuses, priorities and assignments" src="YOUR_EXISTING_IMAGE_URL" />
 
-**User and role management (admin only)**
+**User and role management**
 
-**Users and roles** <img width="1920" height="1080" alt="Screenshot (499)" src="https://github.com/user-attachments/assets/26026483-be13-441d-a0a6-e83673da6c54" />
+<img width="1920" alt="Admin view showing the admin, manager and user roles" src="YOUR_EXISTING_IMAGE_URL" />
 
-**Restricted `user` view**
+**Restricted user dashboard**
 
-**User role view** <img width="1920" height="1080" alt="Screenshot (501)" src="https://github.com/user-attachments/assets/d5beea3a-bb4b-40a4-b66c-2c58919487cb" />
+<img width="1920" alt="Regular user dashboard showing only three assigned tasks" src="YOUR_EXISTING_IMAGE_URL" />
 
 ## Tech Stack
 
