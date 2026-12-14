@@ -44,19 +44,19 @@ The Streamlit dashboard adapts to the signed-in role: admins manage users, proje
 
 **Admin overview**
 
-![Admin dashboard](screenshots/dashboard-admin.png)
+**Admin dashboard** <img width="1920" height="1080" alt="Screenshot (498)" src="https://github.com/user-attachments/assets/797d7292-08d8-458f-a5b9-a5deb5814a61" />
 
 **Task management with version-checked updates**
 
-![Task management](screenshots/dashboard-tasks.png)
+**Task management** <img width="1920" height="1080" alt="Screenshot (497)" src="https://github.com/user-attachments/assets/d5a6cebd-bb01-4783-86b7-b59af4772ef9" />
 
 **User and role management (admin only)**
 
-![Users and roles](screenshots/dashboard-users-roles.png)
+**Users and roles** <img width="1920" height="1080" alt="Screenshot (499)" src="https://github.com/user-attachments/assets/26026483-be13-441d-a0a6-e83673da6c54" />
 
 **Restricted `user` view**
 
-![User role view](screenshots/dashboard-user-view.png)
+**User role view** <img width="1920" height="1080" alt="Screenshot (501)" src="https://github.com/user-attachments/assets/d5beea3a-bb4b-40a4-b66c-2c58919487cb" />
 
 ## Tech Stack
 
